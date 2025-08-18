@@ -49,7 +49,7 @@ users_home: /home
 # create user's home directory
 users_home_create: yes
 # default user's primary group for users
-users_group:
+users_group: ""
 # default user's secondary groups
 users_groups: []
 # default user's home directory permissions
