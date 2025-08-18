@@ -4,17 +4,17 @@
   ansible.builtin.group:
     name: "{{ users_group }}"
     state: present
-  when: users_group is defined and users_group
+  when: users_group is defined and users_group | length | bool
 
 - name: Adding secondary groups
   ansible.builtin.group:
     name: "{{ item }}"
     state: present
-  with_items: "{{ users_groups | default([]) }}"
+  loop: "{{ users_groups | default([]) }}"
 
 - name: Configure users
-  include_tasks: manage_user.yml
-  with_items: "{{ users }}"
+  ansible.builtin.include_tasks: manage_user.yml
+  loop: "{{ users }}"
   loop_control:
     loop_var: user
 
@@ -23,4 +23,4 @@
     name: "{{ item.username if item.username is defined else item }}"
     state: absent
     remove: "{{ item.remove if item.remove is defined else omit }}"
-  with_items: "{{ users_remove }}"
+  loop: "{{ users_remove }}"
